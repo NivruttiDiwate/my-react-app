@@ -5,37 +5,37 @@ import CommonTable from "../table/CommonTable";
 
 const Form = () => {
 
-      const columns = [
-        { label: "Name", key: "userName" },
-        { label: "Gender", key: "userGender" },
-        { label: "Email", key: "userEmailId" },
-        { label: "Contact", key: "userContactNo" },
-        { label: "Message", key: "userMassages" },
-        {
-            label: "Action",
-            key: "action",
-            render: (row, index) => (
-                <>
-                    <Button
-                        color="warning"
-                        size="sm"
-                        className="me-2"
-                        onClick={() => handleEdit(index)}
-                    >
-                        Edit
-                    </Button>
+  const columns = [
+    { label: "Name", key: "userName" },
+    { label: "Gender", key: "userGender" },
+    { label: "Email", key: "userEmailId" },
+    { label: "Contact", key: "userContactNo" },
+    { label: "Message", key: "userMassages" },
+    {
+      label: "Action",
+      key: "action",
+      render: (row, index) => (
+        <>
+          <Button
+            color="warning"
+            size="sm"
+            className="me-2"
+            onClick={() => handleEdit(index)}
+          >
+            Edit
+          </Button>
 
-                    <Button
-                        color="danger"
-                        size="sm"
-                        onClick={() => handleDelete(index)}
-                    >
-                        Delete
-                    </Button>
-                </>
-            )
-        }
-    ];
+          <Button
+            color="danger"
+            size="sm"
+            onClick={() => handleDelete(index)}
+          >
+            Delete
+          </Button>
+        </>
+      )
+    }
+  ];
 
   const EMPTY_FORM = {
     userName: "",
@@ -54,7 +54,7 @@ const Form = () => {
   ];
 
   const [form, setForm] = useState(EMPTY_FORM);
-  const [userData, setUserData] = useState( JSON.parse(localStorage.getItem("userForm")) || []);
+  const [userData, setUserData] = useState(JSON.parse(localStorage.getItem("userForm")) || []);
 
   const [editIndex, setEditIndex] = useState(null);
 
